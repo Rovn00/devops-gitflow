@@ -1,7 +1,8 @@
 const { createServer } = require('node:http');
-const greeting = require('./message');
+const app = require('./app');
 
-createServer((_request, response) => {
-  response.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' });
-  response.end(greeting());
-}).listen(3000, '0.0.0.0');
+const port = Number(process.env.PORT ?? 3000);
+
+createServer(app).listen(port, '0.0.0.0', () => {
+  console.log(`Listening on port ${port}`);
+});

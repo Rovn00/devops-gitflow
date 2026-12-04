@@ -9,3 +9,9 @@
 ```sh
 git log --oneline --graph --all
 ```
+
+## Практики GitHub Actions
+
+В [практике с двумя jobs](https://github.com/Rovn00/devops-gitflow/pull/3) сначала выполнялась проверка Node.js, затем при push в main собирался Docker-образ.
+
+Расширенная практика запускает `lint → test → build-and-push`. Два теста Jest проверяют приложение. Интеграционный тест делает запрос к PostgreSQL 16. После прохождения проверок на push в main Docker Buildx публикует образ в `ghcr.io/rovn00/devops-gitflow` с тегами `latest` и полного SHA. Кэш BuildKit хранится в GitHub Actions.
