@@ -12,7 +12,7 @@ test('GET / returns the application name', () => {
   expect(response.writeHead).toHaveBeenCalledWith(200, {
     'content-type': 'text/plain; charset=utf-8',
   });
-  expect(response.end).toHaveBeenCalledWith('Deliberately broken expectation');
+  expect(response.end).toHaveBeenCalledWith('Hello from GitHub Actions');
 });
 
 test('GET /health returns a JSON status', () => {
